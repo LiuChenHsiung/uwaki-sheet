@@ -204,9 +204,9 @@
     const u = t();
     const type = D.types[C.resultIndex(state)][state.lang];
     const url = new URL(location.href);
-    url.search = `?lang=${state.lang}`;
+    url.search = `${state.lang === 'ja' ? '?lang=ja' : ''}`;
     url.hash = '';
-    return [u.shareText, `【${type.name}】`, ...C.counts(state).map((n, i) => format(u.shareCount, { label: u.labels[i], n })), `${u.reflectionLabel}${state.reflection ? u.yesShort : u.noShort}`, u.footerLine, url.protocol.startsWith('https') ? 'https://liuchenhsiung.github.io/uwaki-sheet/' : url.href].join('\n');
+    return [u.shareText, `【${type.name}】`, ...C.counts(state).map((n, i) => format(u.shareCount, { label: u.labels[i], n })), `${u.reflectionLabel}${state.reflection ? u.yesShort : u.noShort}`, u.footerLine, url.protocol.startsWith('https') ? 'https://liuchenhsiung.github.io/uwaki-sheet/'+url.search : url.href].join('\n');
   }
   async function copyResult() {
     const textarea = document.getElementById('result-text');
